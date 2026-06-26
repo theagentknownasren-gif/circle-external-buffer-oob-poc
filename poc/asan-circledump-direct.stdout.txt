@@ -1,0 +1,8 @@
+===================================================================
+Model version: 3
+ # sub graphs: 1
+
+Operator Codes: [order] OpCodeName (OpCode Enum)
+
+Buffers: B(index) (length) values, if any; (length *) for ext_offset
+B(0) (0) 

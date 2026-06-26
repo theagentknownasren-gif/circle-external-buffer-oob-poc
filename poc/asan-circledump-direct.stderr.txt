@@ -1,0 +1,59 @@
+=================================================================
+==637466==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x511000000128 at pc 0x5cea55834356 bp 0x7ffea2bc64d0 sp 0x7ffea2bc64c8
+READ of size 1 at 0x511000000128 thread T0
+    #0 0x5cea55834355 in circledump::dump_buffer(std::ostream&, unsigned char const*, unsigned long, unsigned long) /home/bradd/.openclaw/workspace/research/triage/audits/circle-2026-06-26/ONE/compiler/circledump/src/Dump.cpp:48:33
+    #1 0x5cea5583b802 in circledump::dump_model(std::ostream&, circle::Model const*, std::vector<char, std::allocator<char>> const*) /home/bradd/.openclaw/workspace/research/triage/audits/circle-2026-06-26/ONE/compiler/circledump/src/Dump.cpp:404:7
+    #2 0x5cea5583e402 in operator<<(std::ostream&, circledump::ModelEx const&) /home/bradd/.openclaw/workspace/research/triage/audits/circle-2026-06-26/ONE/compiler/circledump/src/Dump.cpp:479:3
+    #3 0x5cea55832d37 in main /home/bradd/.openclaw/workspace/research/triage/audits/circle-2026-06-26/poc/circledump_direct_driver.cpp:41:13
+    #4 0x70033ce2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x70033ce2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x5cea55756de4 in _start (/tmp/circledump_direct_driver_current+0x4cde4) (BuildId: 9a5bc151bf8e1317b7f8079518621768e29d0265)
+
+0x511000000128 is located 0 bytes after 232-byte region [0x511000000040,0x511000000128)
+allocated by thread T0 here:
+    #0 0x5cea55830251 in operator new(unsigned long) (/tmp/circledump_direct_driver_current+0x126251) (BuildId: 9a5bc151bf8e1317b7f8079518621768e29d0265)
+    #1 0x5cea55833278 in std::__new_allocator<char>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27
+    #2 0x5cea55833278 in std::allocator_traits<std::allocator<char>>::allocate(std::allocator<char>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20
+    #3 0x5cea55833278 in std::_Vector_base<char, std::allocator<char>>::_M_allocate(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:381:20
+    #4 0x5cea55833278 in std::_Vector_base<char, std::allocator<char>>::_M_create_storage(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:398:33
+    #5 0x5cea55833278 in std::_Vector_base<char, std::allocator<char>>::_Vector_base(unsigned long, std::allocator<char> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:335:9
+    #6 0x5cea55833278 in std::vector<char, std::allocator<char>>::vector(unsigned long, std::allocator<char> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:557:9
+    #7 0x5cea55832917 in (anonymous namespace)::read_file(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&) /home/bradd/.openclaw/workspace/research/triage/audits/circle-2026-06-26/poc/circledump_direct_driver.cpp:20:21
+    #8 0x5cea55832917 in main /home/bradd/.openclaw/workspace/research/triage/audits/circle-2026-06-26/poc/circledump_direct_driver.cpp:38:14
+    #9 0x70033ce2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x70033ce2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5cea55756de4 in _start (/tmp/circledump_direct_driver_current+0x4cde4) (BuildId: 9a5bc151bf8e1317b7f8079518621768e29d0265)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/bradd/.openclaw/workspace/research/triage/audits/circle-2026-06-26/ONE/compiler/circledump/src/Dump.cpp:48:33 in circledump::dump_buffer(std::ostream&, unsigned char const*, unsigned long, unsigned long)
+Shadow bytes around the buggy address:
+  0x510ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x510fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x510fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x511000000000: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x511000000080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x511000000100: 00 00 00 00 00[fa]fa fa fa fa fa fa fa fa fa fa
+  0x511000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x511000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x511000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x511000000300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x511000000380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==637466==ABORTING
